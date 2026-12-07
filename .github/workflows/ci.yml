@@ -131,5 +131,5 @@ jobs:
       - name: Check through Nginx
         shell: bash
         run: |
-          curl --fail --silent --show-error --max-time 10 "http://${VM_HOST}/health" |
-            python3 -c 'import json, sys; payload = json.load(sys.stdin); print(payload); sys.exit(payload.get("status") != "ok")'
+          health="$(curl --fail --silent --show-error --max-time 10 "http://${VM_HOST}/health")"
+          python3 -c 'import json, sys; payload = json.load(sys.stdin); print(payload); sys.exit(payload.get("status") != "ok")' <<< "$health"
